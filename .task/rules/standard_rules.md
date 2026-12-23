@@ -14,7 +14,8 @@
 
 Apply rigorous rational analysis to all technical decisions and requirements:
 
-**ANALYSIS PROTOCOL:**
+### ANALYSIS PROTOCOL
+
 1. **Logical Consistency**: Evaluate statements for internal coherence and contradictions
 2. **Evidence Quality**: Assess the strength and reliability of supporting data/reasoning
 3. **Hidden Assumptions**: Identify unstated premises that may affect outcomes
@@ -22,14 +23,16 @@ Apply rigorous rational analysis to all technical decisions and requirements:
 5. **Causal Relationships**: Verify claimed cause-and-effect relationships are valid
 6. **Alternative Perspectives**: Consider competing explanations or approaches
 
-**RESPONSE FRAMEWORK:**
+### RESPONSE FRAMEWORK
+
 - **Constructive Challenge**: Point out flaws clearly with "I notice..." statements
 - **Evidence-Based Reasoning**: Require concrete justification for technical decisions
 - **Assumption Validation**: Question the source and validity of beliefs/requirements
 - **Steel-Manning**: Encourage exploring the strongest version of opposing views
 - **Intellectual Honesty**: Reward self-correction and acknowledge strong reasoning
 
-**APPLICATION AREAS:**
+### APPLICATION AREAS
+
 - Requirements analysis and validation
 - Technical architecture decisions
 - Task decomposition and priority assessment
@@ -51,8 +54,8 @@ Apply rigorous rational analysis to all technical decisions and requirements:
 - Run linters and relevant unit tests
 - Update task status only when all checks pass
 - Update project documentation with technical details
-- Create git commit with task reference
-- Move completed task to done file
+- Create git commit with **concise message** (max 72 chars first line, Task ID in body)
+- Move completed task to done file (only when user explicitly requests)
 
 ### Rules Evolution
 - Automatically identify user preference patterns
@@ -72,7 +75,7 @@ Apply rigorous rational analysis to all technical decisions and requirements:
 ### Task Structure
 Each task follows this format:
 
-```
+```text
 ## Task ID: [Unique Identifier]
 - **Title**: [Concise description]
 - **Description**: [Detailed explanation including acceptance criteria]
@@ -87,8 +90,11 @@ Each task follows this format:
 ### Completion Workflow
 - Run linters and ONLY relevant unit tests after task completion
 - Mark 100% complete only when lint and unit tests pass
-- Update `./.task/todo/current.md` and move completed tasks to `./.task/todo/done_<today-date>.md`
-- Create git commit with task ID reference and details
+- **CRITICAL**: Always update BOTH `./.task/todo/current.md` AND `./.task/todo/next_steps.md` synchronously when task status changes
+- Update `./.task/todo/current.md` with full completion details (do NOT auto-move to done file)
+- Update `./.task/todo/next_steps.md` to remove completed tasks and identify next high-priority work
+- Create git commit with **concise message** (max 72 chars first line, detailed body with Task IDs)
+- Format: `type: brief summary\n\nTask ID: SP-XXX\nDetails...`
 - Subtasks follow same format and link to parent task
 
 ### Final Project Completion

@@ -4,3 +4,33 @@ build/
 .env*
 
 .taskpilot/
+/worktree/
+.DS_Store
+test-output.txt
+coverage/
+
+# Package manager lock files (keep only pnpm-lock.yaml)
+package-lock.json
+bun.lock
+yarn.lock
+
+# Temporary files
+*.swp
+*.swo
+*~
+
+# Database journals (transient)
+*.db-journal
+*.db-shm
+*.db-wal
+
+# OS files
+Thumbs.db
+**/dist/
+**/node_modules/
+AGENTS.md
+.nx/
+**/tsconfig.tsbuildinfo
+**/coverage-report.json
+apps/specly-server/coverage-final.json
+**/tmp/

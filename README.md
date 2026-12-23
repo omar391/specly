@@ -1,151 +1,256 @@
-# TaskPilot MCP Server
+# Specly MCP Server
 
-A comprehensive Model Context Protocol server for task management, project documentation, and development workflow automation. TaskPilot provides an integrated solution combining MCP protocol support, REST API, and web UI in a single unified server.
+A Model Context Protocol server for deterministic, hash-addressable multi-step automation. Specly provides immutable execution specs, versioned tool graphs, profile inheritance, and idempotent side-effect handling through an integrated MCP protocol, REST API, and web UI.
+
+**Status**: Backend core complete (validation, execution, API endpoints). UI migration in progress.
 
 ## 🚀 Quick Start
 
 ### Installation
 
 ```bash
+# Clone with submodules (recommended)
+git clone --recurse-submodules <repository-url>
+cd specly-mcp
+
+# OR if already cloned without submodules
 git clone <repository-url>
-cd taskpilot-mcp
-npm install
-npm run build
+cd specly-mcp
+make init-submodules  # or: git submodule update --init --recursive
+
+# Install dependencies and build
+pnpm install
+pnpm build:all
 ```
+
+**Note**: This repository uses `packages/mcp-kit` as a git submodule. You must initialize submodules after cloning, or clone with `--recurse-submodules` flag.
 
 ### Launch Integrated Server
 
 ```bash
-# Start on default port 8989
-npm run serve
+# Build and start server on default port 8989
+pnpm serve
 
-# Or specify custom port
-npm start -- --port=9000
+# For development with TypeScript watch mode and UI hot reload
+pnpm dev
 
-# For development with TypeScript watch mode
-npm run dev
+# Or run server/UI separately
+pnpm dev:server  # Server only
+pnpm dev:ui      # UI only
 ```
 
 **Access Points:**
-- **Web UI**: http://localhost:8989/
-- **REST API**: http://localhost:8989/api/
-- **Health Check**: http://localhost:8989/health
-- **MCP**: http://localhost:8989/mcp
+- **Web UI**: <http://localhost:8989/>
+- **REST API**: <http://localhost:8989/api/>
+- **Health Check**: <http://localhost:8989/health>
+- **MCP**: <http://localhost:8989/mcp>
 
 ## 🏗️ Architecture
 
-TaskPilot runs as a unified server supporting multiple interaction modes:
+Specly is built on three core concepts:
 
-### 1. MCP Protocol Support
-- **STDIO Mode**: Full compatibility with MCP clients (Claude Desktop, etc.)
-- **HTTP/SSE Mode**: Server-Sent Events transport for web-based MCP clients
-- **All 11 Tools Available**: Complete feature parity across both transports
+### 1. Hash-Addressable Specs
+- **Immutable Definitions**: Each spec is content-addressed by hash
+- **Deterministic Execution**: Same spec + input = same execution path
+- **Profile Inheritance**: Workspaces bind to profiles which reference tool versions
 
-### 2. REST API
-- **Workspace Management**: `/api/workspaces`
-- **Task Operations**: `/api/workspaces/{id}/tasks`
-- **Tool Flows**: `/api/workspaces/{id}/tool-flows`
-- **Feedback Steps**: `/api/workspaces/{id}/feedback-steps`
+### 2. Versioned Tool Graphs
+- **DAG Structure**: Tool versions define directed acyclic graphs of spec execution
+- **Validation**: Cycles, unreachable nodes, and invalid transitions rejected at publish time
+- **Normalized Hashing**: Sorted edges ensure consistent graph hashes
 
-### 3. Web UI
-- **React-based Dashboard**: Modern interface for task management
-- **Real-time Updates**: SSE integration for live task status
-- **SPA Routing**: Full client-side navigation support
+### 3. Unified Execution Model
+- **Single Endpoint**: `POST /api/tools/{tool}/execute` for all execution modes
+- **Session Leases**: Ownership tracking prevents concurrent modification conflicts
+- **Action Journal**: Idempotent side-effects with replay capability
+
+### 4. Security & Validation
+- **Executor Type Whitelist**: Only approved executor types (`function`, `bash`, `rest`, `graphql`, `noop`, `node`) accepted
+- **Content Size Limits**: Configurable max sizes for spec content, input/output schemas
+- **Graph Constraints**: Maximum depth and node count enforced on tool version creation
+- **Command Alias Uniqueness**: Pre-checked globally to prevent collisions
+- **Schema Validation**: Comprehensive validation with detailed error messages
+
+See [`docs/specly-architecture.md`](./docs/specly-architecture.md) for detailed design documentation.
 
 ## 🛠️ Usage Modes
 
+### Direct Command Line Usage
+
+```bash
+# HTTP mode (default, port 8989)
+node build/index.js
+
+# Custom port
+node build/index.js --port=9000
+
+# Force re-seed baseline specs/tools
+node build/index.js --force-seed
+
+# Development mode (additional logging)
+node build/index.js --dev
+
+# Show help
+node build/index.js --help
+```
+
 ### MCP Client Integration (STDIO)
 
-For Claude Desktop and other MCP clients:
+**Note**: MCP STDIO support retained but primary focus is REST API for UI integration.
+
+For Claude Desktop:
 
 **MacOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-**Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
 ```json
 {
   "mcpServers": {
-    "taskpilot": {
-      "command": "/path/to/taskpilot-mcp/build/index.js",
+    "specly": {
+      "command": "/path/to/specly-mcp/build/index.js",
       "args": ["--stdio"]
     }
   }
 }
 ```
 
-### Direct Command Line Usage
+## 🔄 Core Workflow
+
+Specly uses a unified execution model via `POST /api/tools/{tool}/execute`:
 
 ```bash
-# STDIO mode (for MCP clients)
-node build/index.js --stdio
+# Create a spec (hash-addressable definition)
+curl -X POST http://localhost:8989/api/specs \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "create_user",
+    "steps": [
+      {"tool": "validate_email", "args": {"email": "{{input.email}}"}},
+      {"tool": "hash_password", "args": {"password": "{{input.password}}"}},
+      {"tool": "insert_user", "args": {"email": "{{input.email}}", "hash": "{{step1.output}}"}}
+    ]
+  }'
 
-# HTTP mode with custom port
-node build/index.js --port=8989
+# Publish a tool version (versioned graph node)
+curl -X POST http://localhost:8989/api/tools/create_user/versions \
+  -H "Content-Type: application/json" \
+  -d '{"specHash": "3a7f8...", "version": "1.0.0", "edges": []}'
 
-# Development mode (additional logging)
-node build/index.js --port=8989 --dev
-
-# Show help
-node build/index.js --help
+# Execute the tool
+curl -X POST http://localhost:8989/api/tools/create_user/execute \
+  -H "Content-Type: application/json" \
+  -d '{"input": {"email": "user@example.com", "password": "secret123"}}'
 ```
 
-## 📋 Available Tools
-
-TaskPilot provides 11 comprehensive tools for project management:
-
-1. **`taskpilot_init`** - Initialize workspace with .task folder structure
-2. **`taskpilot_start`** - Begin TaskPilot session with project context
-3. **`taskpilot_add`** - Orchestrate task creation with validation
-4. **`taskpilot_create_task`** - Create validated tasks
-5. **`taskpilot_status`** - Generate project status reports
-6. **`taskpilot_update`** - Update task properties with audit trails
-7. **`taskpilot_audit`** - Perform comprehensive project audits
-8. **`taskpilot_focus`** - Focus on specific tasks with context
-9. **`taskpilot_github`** - GitHub integration for issues and PRs
-10. **`taskpilot_rule_update`** - Manage workspace-specific rules
-11. **`taskpilot_remote_interface`** - External system integrations
+See [`docs/api-design.md`](./docs/api-design.md) for complete API reference.
 
 ## 🔧 Development
 
 ### Build Process
 
 ```bash
-# Full build (TypeScript + UI)
-npm run build
+# Build all packages (mcp-kit, specly-server, specly-ui)
+pnpm build:all
 
-# TypeScript watch mode
-npm run dev
+# Build individual packages
+pnpm build:server
+pnpm build:ui
+pnpm build:mcp-kit
 
-# UI development (separate terminal)
-cd ui && npm run dev
+# Development with watch mode
+pnpm dev           # Server + UI with hot reload
+pnpm dev:server    # Server only
+pnpm dev:ui        # UI only
+
+# Nx graph visualization
+pnpm graph
 ```
 
-### Project Structure
+### Monorepo Structure
 
-```
+```text
 .
-├── src/                  # TypeScript source code
-│   ├── tools/           # MCP tool implementations
-│   ├── services/        # Core business logic
-│   ├── database/        # Drizzle ORM setup
-│   ├── server/          # Express server integration
-│   ├── utils/           # Utility functions
-│   └── api/             # REST API endpoints
-├── ui/                  # React web interface
-│   ├── src/             # React components
-│   └── dist/            # Built UI assets
-├── build/               # Compiled JavaScript
-└── .task/               # TaskPilot workspace data
-    ├── todo/            # Task tracking
-    ├── rules/           # Workspace rules
-    └── project.md       # Project documentation
+├── packages/
+│   ├── mcp-kit/              # 📦 Git submodule → github.com/omar391/mcp-kit
+│   │   ├── src/              # Universal MCP toolkit (published independently)
+│   │   │   ├── client.ts     # MCP client utilities
+│   │   │   ├── server/
+│   │   │   │   ├── core/     # 🌍 Universal Hono-based MCP core
+│   │   │   │   │   ├── hono-mcp.ts    # Universal MCP server
+│   │   │   │   │   ├── handlers.ts    # Type-safe tool handlers
+│   │   │   │   │   ├── middleware.ts  # MCP protocol middleware
+│   │   │   │   │   ├── runtime.ts     # Runtime detection
+│   │   │   │   │   └── types.ts       # Shared types
+│   │   │   │   ├── local/    # 🖥️  Node.js/Bun specific features
+│   │   │   │   │   ├── node-instance/     # Multi-instance coordination
+│   │   │   │   │   └── port-manager.ts    # Port management
+│   │   │   │   ├── handlers.ts # Tool handler utilities
+│   │   │   │   └── stdio.ts   # STDIO transport
+│   │   │   └── index.ts       # Server exports
+│   │   └── dist/              # Multi-target builds (universal/node/browser)
+│   └── specly-server/        # 🖥️  Specly MCP server application
+│   │   ├── src/
+│   │   │   ├── api/          # REST API endpoints
+│   │   │   ├── services/     # SpecEngine, validators, journal
+│   │   │   ├── database/     # Drizzle ORM + migrations
+│   │   │   ├── repositories/ # Data access layer
+│   │   │   ├── server/       # Instance manager + Express setup
+│   │   │   ├── tools/        # MCP tools (init, add, focus, etc.)
+│   │   │   ├── utils/        # Hashing, graph validation
+│   │   │   └── __tests__/    # 1688+ tests
+│   │   └── dist/             # Compiled JavaScript
+│   └── specly-ui/            # 🎨 React web interface
+│       ├── src/              # React components & pages
+│       └── dist/             # Built UI assets (served by main server)
+├── docs/                     # 📚 Technical documentation
+│   ├── specly-architecture.md
+│   ├── mcp-kit-migration-v1.md  # 🚨 Breaking changes guide
+│   └── task.md
+└── pnpm-workspace.yaml       # Monorepo configuration
 ```
+
+**Architecture Notes:**
+- **Git Submodule**: `packages/mcp-kit` is a git submodule linked to [github.com/omar391/mcp-kit](https://github.com/omar391/mcp-kit)
+  - Initialize submodules after cloning: `make init-submodules` or `git submodule update --init --recursive`
+  - Update submodule to latest: `make update-submodules` or `git submodule update --remote`
+  - See [Makefile](./Makefile) for submodule management commands
+- **Universal Core**: `mcp-kit` now provides a Hono-based MCP server that works across all JavaScript runtimes
+- **Runtime Detection**: Automatic detection of Node.js, Bun, Cloudflare Workers, Vercel Edge, etc.
+- **Multi-Target Builds**: Separate optimized builds for universal, Node.js, and browser environments
+- **Nx Orchestration**: Minimal Nx setup for coordinated builds across packages
+- **pnpm Workspaces**: Shared dependencies with workspace protocol
 
 ### Database
+### Seeding (Specly Baseline)
 
-TaskPilot uses SQLite with Drizzle ORM:
-- **Global Database**: `~/.taskpilot/global.db`
-- **Workspace Database**: `.task/workspace.db` (per project)
+On startup the server automatically seeds the Specly baseline (specs, tools, root profile, workspace bindings) if it detects the root profile is missing.
+
+Force a re-seed on startup using either:
+
+```bash
+SPECLY_FORCE_SEED=1 npm run serve
+# or
+node build/index.js --force-seed
+```
+
+Manual ad-hoc seed (idempotent – creates only what is missing):
+
+```bash
+npm run seed:specly
+```
+
+Successful initial or forced seeding emits a single JSON line:
+
+```json
+{"event":"specly_seed_summary","timestamp":"2025-09-03T00:00:00.000Z","specsCreated":2,"toolVersionsCreated":2,"profileCreated":true,"profileVersionsCreated":1,"toolsAttached":2,"workspaceBindings":1,"createdSpecHashes":["..."],"createdToolVersionHashes":["..."],"forced":false}
+```
+
+Subsequent runs (without force) produce no output unless new workspaces require binding.
+
+
+Specly uses SQLite with Drizzle ORM and programmatic migrations:
+- **Database**: `~/.specly/specly.db`
 - **Schema**: Fully managed through TypeScript types
+- **Migrations**: Applied programmatically on startup (see `src/database/run-migrations.ts`)
 
 ## 🚀 Deployment
 
@@ -161,28 +266,48 @@ npm run serve
 1. **Environment Variables**:
    ```bash
    NODE_ENV=production
-   TASKPILOT_PORT=8989
-   TASKPILOT_HOST=0.0.0.0
+   SPECLY_PORT=8989
+   SPECLY_HOST=0.0.0.0
+   
+   # Security & validation limits (optional, defaults shown)
+   SPECLY_MAX_SPEC_CONTENT_SIZE=1048576      # 1MB spec content limit
+   SPECLY_MAX_INPUT_SCHEMA_SIZE=102400        # 100KB input schema limit
+   SPECLY_MAX_OUTPUT_SCHEMA_SIZE=102400       # 100KB output schema limit
+   SPECLY_MAX_GRAPH_DEPTH=50                   # Maximum graph depth from entry node
+   SPECLY_MAX_GRAPH_NODES=1000                 # Maximum nodes per tool graph
    ```
 
-2. **Process Management**:
+2. **Garbage Collection & Retention** (optional, defaults shown):
+   ```bash
+   # Background job configuration
+   SPECLY_GC_ENABLED=true                     # Enable/disable background jobs
+   SPECLY_GC_TRANSIENT_SESSION_HOURS=24       # Hours before transient session cleanup
+   SPECLY_GC_SOFT_DELETE_DAYS=90              # Days before soft-deleted entity purge
+   ```
+   
+   GC runs hourly on the MAIN instance only:
+   - **Transient Session GC**: Deletes sessions with no `task_id` after inactivity threshold
+   - **Soft Delete Purge**: Hard deletes tasks/sessions marked `deleted_at` beyond retention period
+   - **Metrics**: `specly_gc_transient_sessions_deleted_total`, `specly_gc_soft_delete_purged_total`
+
+3. **Process Management**:
    ```bash
    # Using PM2
-   pm2 start build/index.js --name "taskpilot" -- --port=8989
+   pm2 start build/index.js --name "specly" -- --port=8989
    
    # Using systemd (create service file)
-   sudo systemctl enable taskpilot
-   sudo systemctl start taskpilot
+   sudo systemctl enable specly
+   sudo systemctl start specly
    ```
 
-3. **Reverse Proxy** (nginx example):
+4. **Reverse Proxy** (nginx example):
    ```nginx
    server {
        listen 80;
-       server_name taskpilot.example.com;
+       server_name specly.example.com;
        
        location / {
-           proxy_pass http://localhost:8989;
+           proxy_pass <http://localhost:8989>;
            proxy_http_version 1.1;
            proxy_set_header Upgrade $http_upgrade;
            proxy_set_header Connection 'upgrade';
@@ -196,23 +321,14 @@ npm run serve
 
 ### Port Conflicts
 
-TaskPilot automatically detects and resolves port conflicts:
+Specly automatically detects and resolves port conflicts:
 
 ```bash
 # Check what's using port 8989
 lsof -i :8989
 
-# TaskPilot will automatically kill existing processes
+# Specly will automatically kill existing processes
 npm run serve  # Auto-cleanup enabled
-```
-
-### STDIO Mode Issues
-
-```bash
-# Test STDIO directly
-echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}' | node build/index.js --stdio
-
-# Expected: JSON response with 11 tools
 ```
 
 ### HTTP Mode Issues
@@ -221,19 +337,21 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}' | node 
 # Health check
 curl http://localhost:8989/health
 
+# List all specs
+curl http://localhost:8989/api/specs
+
+# Check active sessions
+curl http://localhost:8989/api/sessions
+
 # Expected: {"status":"healthy",...}
 ```
 
 ### Database Issues
 
 ```bash
-# Reset global database
-rm ~/.taskpilot/global.db
-npm run serve  # Auto-recreates
-
-# Reset workspace database
-rm .task/workspace.db
-# Run taskpilot_init tool to recreate
+# Reset database (WARNING: destroys all data)
+rm ~/.specly/specly.db
+npm run serve  # Auto-recreates schema and seeds baseline
 ```
 
 ## 📚 Documentation
@@ -245,9 +363,10 @@ rm .task/workspace.db
 | `--stdio` | STDIO mode for MCP clients | `node build/index.js --stdio` |
 | `--port=N` | HTTP mode on port N | `node build/index.js --port=8989` |
 | `--http` | Force HTTP mode (default) | `node build/index.js --http` |
-| `--dev` | Development mode | `node build/index.js --dev` |
+| `--dev` | Force development mode (overrides `NODE_ENV`) | `node build/index.js --dev` |
 | `--help` | Show help | `node build/index.js --help` |
-| `--no-kill` | Don't kill existing processes | `node build/index.js --no-kill` |
+| `--no-kill` | Skip port cleanup; startup fails if port busy | `node build/index.js --no-kill` |
+| `--force-seed` | Force re-seed of baseline specs/tools | `node build/index.js --force-seed` |
 
 ### API Reference
 
@@ -255,22 +374,37 @@ rm .task/workspace.db
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/workspaces` | GET | List all workspaces |
+| `/specs` | GET, POST | Manage specs (hash-addressable definitions) |
+| `/tools` | GET | List all tools |
+| `/tools/{tool}/versions` | GET, POST | Manage tool versions |
+| `/tools/{tool}/execute` | POST | Unified execute endpoint (start or resume) |
+| `/workspaces` | GET, POST | Manage workspaces |
 | `/workspaces/{id}/tasks` | GET, POST | Manage tasks |
-| `/workspaces/{id}/tasks/{taskId}` | PUT | Update specific task |
-| `/workspaces/{id}/tool-flows` | GET | Get tool flows |
-| `/workspaces/{id}/feedback-steps` | GET | Get feedback steps |
+| `/workspaces/{id}/profile/upgrade` | POST | Upgrade workspace profile |
+| `/sessions` | GET | List active sessions |
 
-### Tool Schema
+See [`docs/api-design.md`](./docs/api-design.md) for complete endpoint documentation.
 
-All tools accept JSON parameters and return structured responses:
+#### Execution Model
 
-```typescript
-interface ToolResult {
-  content: Array<{type: "text", text: string}>;
-  isError: boolean;
-}
-```
+Specly uses a unified `POST /api/tools/{tool}/execute` endpoint that supports:
+- **Start**: Provide `graph` to begin new execution
+- **Resume**: Provide `resumeToken` + `human_input` to continue paused execution
+- **Versioned**: Provide `tool_version_id` to execute persisted graph
+
+**Error Codes:**
+
+| Error Code | HTTP | Meaning |
+|------------|------|---------|
+| GRAPH_CYCLE | 422 | Cycle or self-loop detected |
+| GRAPH_MISSING_NODE | 422 | Edge references missing node |
+| LEASE_ACQUIRE_FAILED | 409 | Session ownership conflict |
+| LEASE_RENEW_FAILED | 409 | Session lease renewal failed |
+| RESUME_TOKEN_INVALID | 404 | Resume token not found or expired |
+| ROUTE_DEAD_END | 500 | No executable path forward |
+| EXECUTOR_FAILED | 500 | Tool execution runtime failure |
+
+Complete examples available in [`docs/api-design.md`](./docs/api-design.md).
 
 ## 🤝 Contributing
 
@@ -284,26 +418,39 @@ interface ToolResult {
 
 ## 🧪 Testing
 
-TaskPilot includes comprehensive test coverage with **69/69 tests passing (100% success rate)**:
+Specly includes comprehensive test coverage with **≈1735 automated tests across packages**:
 
 ```bash
-# Run all tests
-npm test
+# Run all tests across packages
+pnpm test:all
+
+# Run server tests only
+pnpm --filter specly-server test
 
 # Run with coverage report
-npm run test:coverage
+pnpm --filter specly-server test:coverage
 
 # Run tests in watch mode
-npm run test:watch
+pnpm --filter specly-server test:watch
 ```
 
 **Test Suites:**
-- ✅ **CLI Tests**: 19/19 passing - Tool execution, validation, error handling
-- ✅ **Multi-Step Tools**: 10/10 passing - Workflow navigation, stepId support
-- ✅ **Instance Manager**: 23/23 passing - Process management, port handling
-- ✅ **Integration Tests**: 17/17 passing - Complete multi-instance scenarios
+- ✅ **Spec Engine**: Execution, retry logic, resume, journal persistence, metrics, lease enforcement (40+ tests)
+- ✅ **Security & Validation**: Executor type whitelist, content size limits, graph constraints, command alias uniqueness (15 tests)
+- ✅ **Graph Validation**: Cycles, unreachable specs, priority validation, normalization (9 tests)
+- ✅ **Session Leases**: Ownership, force_start, idle state, conflict handling (5 tests)
+- ✅ **API Endpoints**: Tasks, profiles, sessions, tool execution, specs/tools (25+ tests)
+- ✅ **Repositories & Persistence**: CRUD operations, database migrations, seed management (15+ tests)
+- ✅ **Hashing & Canonicalization**: Deterministic hashing, golden vectors (6 tests)
+- ✅ **CLI & Tooling**: Multi-step tools, next-step generator, base tool (25+ tests)
 
-**Test Environment:** Automated in-memory SQLite database with proper environment detection ensures isolated test runs.
+**Test Environment:** In-memory SQLite with programmatic migrations ensures isolated test runs. Use Node.js + Vitest (Bun support pending due to native module compatibility).
+```bash
+npm install
+npm test
+```
+
+Transitional API Note: Legacy tool-flow & feedback-step endpoints have been removed. This README now reflects the unified execution model; additional spec/tool/profile endpoints will arrive with SP-014/015 tasks. A broader docs overhaul remains scheduled under SP-201.
 
 ## 📄 License
 
