@@ -1,7 +1,7 @@
 [
   {
     "file": "database/schema/global-schema.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/schema/global-schema.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/schema/global-schema.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 0,
@@ -15,7 +15,7 @@
   },
   {
     "file": "index.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/index.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/index.ts",
     "stmtPct": 89.63414634146342,
     "branchPct": 92.1875,
     "funcPct": 65,
@@ -29,7 +29,7 @@
   },
   {
     "file": "api/specs-tools.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/specs-tools.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/specs-tools.ts",
     "stmtPct": 82.5,
     "branchPct": 71.60493827160494,
     "funcPct": 100,
@@ -43,7 +43,7 @@
   },
   {
     "file": "services/seed-manager.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/seed-manager.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/seed-manager.ts",
     "stmtPct": 98.20359281437125,
     "branchPct": 78.04878048780488,
     "funcPct": 85.71428571428571,
@@ -57,7 +57,7 @@
   },
   {
     "file": "cli.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/cli.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/cli.ts",
     "stmtPct": 89.77777777777777,
     "branchPct": 75.55555555555556,
     "funcPct": 100,
@@ -71,7 +71,7 @@
   },
   {
     "file": "scripts/seed-specly.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/scripts/seed-specly.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/scripts/seed-specly.ts",
     "stmtPct": 83.33333333333334,
     "branchPct": 83.33333333333334,
     "funcPct": 100,
@@ -85,7 +85,7 @@
   },
   {
     "file": "api/profiles.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/profiles.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/profiles.ts",
     "stmtPct": 95.75757575757575,
     "branchPct": 74.02597402597402,
     "funcPct": 100,
@@ -99,7 +99,7 @@
   },
   {
     "file": "api/router.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/router.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/router.ts",
     "stmtPct": 90.17857142857143,
     "branchPct": 81.03448275862068,
     "funcPct": 100,
@@ -113,7 +113,7 @@
   },
   {
     "file": "api/rules.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/rules.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/rules.ts",
     "stmtPct": 96.49122807017544,
     "branchPct": 77.77777777777779,
     "funcPct": 100,
@@ -127,7 +127,7 @@
   },
   {
     "file": "services/workspace-registry.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/workspace-registry.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/workspace-registry.ts",
     "stmtPct": 94.11764705882352,
     "branchPct": 81.15942028985508,
     "funcPct": 100,
@@ -141,7 +141,7 @@
   },
   {
     "file": "tools/add.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/add.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/add.ts",
     "stmtPct": 100,
     "branchPct": 81.25,
     "funcPct": 100,
@@ -155,7 +155,7 @@
   },
   {
     "file": "services/background-jobs-service.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/background-jobs-service.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/background-jobs-service.ts",
     "stmtPct": 100,
     "branchPct": 81.81818181818183,
     "funcPct": 100,
@@ -169,7 +169,7 @@
   },
   {
     "file": "api/tools-execute.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/tools-execute.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/tools-execute.ts",
     "stmtPct": 99.31506849315068,
     "branchPct": 82.6086956521739,
     "funcPct": 100,
@@ -183,7 +183,7 @@
   },
   {
     "file": "services/spec-engine.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/spec-engine.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/spec-engine.ts",
     "stmtPct": 96.88249400479616,
     "branchPct": 85.06224066390041,
     "funcPct": 100,
@@ -197,7 +197,7 @@
   },
   {
     "file": "services/metrics-collector.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/metrics-collector.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/metrics-collector.ts",
     "stmtPct": 93.25842696629213,
     "branchPct": 100,
     "funcPct": 88.88888888888889,
@@ -211,7 +211,7 @@
   },
   {
     "file": "database/global-queries.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/global-queries.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/global-queries.ts",
     "stmtPct": 97.61904761904762,
     "branchPct": 86.4406779661017,
     "funcPct": 100,
@@ -225,7 +225,7 @@
   },
   {
     "file": "api/workspaces.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/workspaces.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/workspaces.ts",
     "stmtPct": 100,
     "branchPct": 84.61538461538461,
     "funcPct": 100,
@@ -239,7 +239,7 @@
   },
   {
     "file": "repositories/spec-repository.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/repositories/spec-repository.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/repositories/spec-repository.ts",
     "stmtPct": 100,
     "branchPct": 85,
     "funcPct": 100,
@@ -253,7 +253,7 @@
   },
   {
     "file": "database/connection.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/connection.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/connection.ts",
     "stmtPct": 95,
     "branchPct": 90.9090909090909,
     "funcPct": 100,
@@ -267,7 +267,7 @@
   },
   {
     "file": "api/tasks.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/tasks.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/tasks.ts",
     "stmtPct": 94.18181818181817,
     "branchPct": 91.73553719008265,
     "funcPct": 100,
@@ -281,7 +281,7 @@
   },
   {
     "file": "repositories/workspace-rules-repository.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/repositories/workspace-rules-repository.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/repositories/workspace-rules-repository.ts",
     "stmtPct": 100,
     "branchPct": 87.5,
     "funcPct": 100,
@@ -295,7 +295,7 @@
   },
   {
     "file": "api/middleware.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/middleware.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/middleware.ts",
     "stmtPct": 92.78350515463917,
     "branchPct": 96.7741935483871,
     "funcPct": 100,
@@ -309,7 +309,7 @@
   },
   {
     "file": "utils/hash.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/hash.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/hash.ts",
     "stmtPct": 100,
     "branchPct": 90,
     "funcPct": 100,
@@ -323,7 +323,7 @@
   },
   {
     "file": "database/drizzle-connection.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/drizzle-connection.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/drizzle-connection.ts",
     "stmtPct": 97.74011299435028,
     "branchPct": 93.10344827586206,
     "funcPct": 100,
@@ -337,7 +337,7 @@
   },
   {
     "file": "utils/graph-validate.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/graph-validate.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/graph-validate.ts",
     "stmtPct": 97.14285714285714,
     "branchPct": 94.66666666666667,
     "funcPct": 100,
@@ -351,7 +351,7 @@
   },
   {
     "file": "services/next-step-generator.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/next-step-generator.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/next-step-generator.ts",
     "stmtPct": 97.74436090225564,
     "branchPct": 95.65217391304348,
     "funcPct": 100,
@@ -365,7 +365,7 @@
   },
   {
     "file": "database/workspace-queries.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/workspace-queries.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/workspace-queries.ts",
     "stmtPct": 98.4375,
     "branchPct": 95.16129032258065,
     "funcPct": 100,
@@ -379,7 +379,7 @@
   },
   {
     "file": "tools/start.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/start.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/start.ts",
     "stmtPct": 100,
     "branchPct": 93.75,
     "funcPct": 100,
@@ -393,7 +393,7 @@
   },
   {
     "file": "utils/tool-graph-builder.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/tool-graph-builder.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/tool-graph-builder.ts",
     "stmtPct": 100,
     "branchPct": 93.75,
     "funcPct": 100,
@@ -407,7 +407,7 @@
   },
   {
     "file": "utils/hash-cache.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/hash-cache.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/hash-cache.ts",
     "stmtPct": 100,
     "branchPct": 94.11764705882352,
     "funcPct": 100,
@@ -421,7 +421,7 @@
   },
   {
     "file": "tools/update.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/update.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/update.ts",
     "stmtPct": 100,
     "branchPct": 96.29629629629629,
     "funcPct": 100,
@@ -435,7 +435,7 @@
   },
   {
     "file": "repositories/profile-repository.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/repositories/profile-repository.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/repositories/profile-repository.ts",
     "stmtPct": 98.83040935672514,
     "branchPct": 98.18181818181819,
     "funcPct": 100,
@@ -449,7 +449,7 @@
   },
   {
     "file": "services/prompt-orchestrator.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/prompt-orchestrator.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/prompt-orchestrator.ts",
     "stmtPct": 100,
     "branchPct": 98.21428571428571,
     "funcPct": 100,
@@ -463,7 +463,7 @@
   },
   {
     "file": "api/sessions.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/api/sessions.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/api/sessions.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -477,7 +477,7 @@
   },
   {
     "file": "constants/tool-names.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/constants/tool-names.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/constants/tool-names.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -491,7 +491,7 @@
   },
   {
     "file": "data/embedded-seed-data.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/data/embedded-seed-data.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/data/embedded-seed-data.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -505,7 +505,7 @@
   },
   {
     "file": "database/schema/index.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/schema/index.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/schema/index.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -519,7 +519,7 @@
   },
   {
     "file": "database/schema/relations.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/schema/relations.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/schema/relations.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -533,7 +533,7 @@
   },
   {
     "file": "database/schema/workspace-schema.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/database/schema/workspace-schema.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/database/schema/workspace-schema.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -547,7 +547,7 @@
   },
   {
     "file": "repositories/action-journal-repository.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/repositories/action-journal-repository.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/repositories/action-journal-repository.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -561,7 +561,7 @@
   },
   {
     "file": "services/database-service.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/database-service.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/database-service.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -575,7 +575,7 @@
   },
   {
     "file": "services/paused-state-store.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/paused-state-store.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/paused-state-store.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -589,7 +589,7 @@
   },
   {
     "file": "services/persistent-journal-service.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/persistent-journal-service.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/persistent-journal-service.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -603,7 +603,7 @@
   },
   {
     "file": "test-utils/create-database-test-accessors.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/test-utils/create-database-test-accessors.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/test-utils/create-database-test-accessors.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -617,7 +617,7 @@
   },
   {
     "file": "test-utils/database-test-helpers.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/test-utils/database-test-helpers.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/test-utils/database-test-helpers.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -631,7 +631,7 @@
   },
   {
     "file": "test-utils/ensure-specs.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/test-utils/ensure-specs.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/test-utils/ensure-specs.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -645,7 +645,7 @@
   },
   {
     "file": "tools/audit.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/audit.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/audit.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -659,7 +659,7 @@
   },
   {
     "file": "tools/base-tool.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/base-tool.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/base-tool.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -673,7 +673,7 @@
   },
   {
     "file": "tools/focus.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/focus.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/focus.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -687,7 +687,7 @@
   },
   {
     "file": "tools/github.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/github.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/github.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -701,7 +701,7 @@
   },
   {
     "file": "tools/init.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/init.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/init.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -715,7 +715,7 @@
   },
   {
     "file": "tools/remote-interface.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/remote-interface.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/remote-interface.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -729,7 +729,7 @@
   },
   {
     "file": "tools/rule-update.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/rule-update.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/rule-update.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -743,7 +743,7 @@
   },
   {
     "file": "tools/status.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/status.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/status.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -757,7 +757,7 @@
   },
   {
     "file": "tools/update-resources.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/update-resources.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/update-resources.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -771,7 +771,7 @@
   },
   {
     "file": "tools/update-steps.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/tools/update-steps.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/tools/update-steps.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -785,7 +785,7 @@
   },
   {
     "file": "utils/graph-error-map.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/graph-error-map.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/graph-error-map.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -799,7 +799,7 @@
   },
   {
     "file": "utils/security-validators.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/security-validators.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/security-validators.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,
@@ -813,7 +813,7 @@
   },
   {
     "file": "utils/task-status.ts",
-    "path": "/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/utils/task-status.ts",
+    "path": "/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/utils/task-status.ts",
     "stmtPct": 100,
     "branchPct": 100,
     "funcPct": 100,

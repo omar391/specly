@@ -1,5 +1,5 @@
 const fs = require('fs');
-const path = '/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/scripts/seed-specly.ts';
+const path = '/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/scripts/seed-specly.ts';
 const covPath = './coverage/coverage-final.json';
 if (!fs.existsSync(covPath)) {
   console.error('coverage file not found:', covPath);

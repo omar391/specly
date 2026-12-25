@@ -132,7 +132,7 @@
 - Files below 95%: ~8 (estimated)
 - Current focus: specs-tools.ts (86.03% baseline)
 - Next: Identify next lowest coverage file</content>
-<parameter name="filePath">/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/.task/coverage-progress.mdindex.ts: 84.65% - lines 122-123 (START tool definition), 387-406 (onTransition setTimeout callback) - hard to cover due to mocking limitations for dynamic imports in setTimeout
+<parameter name="filePath">/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/.task/coverage-progress.mdindex.ts: 84.65% - lines 122-123 (START tool definition), 387-406 (onTransition setTimeout callback) - hard to cover due to mocking limitations for dynamic imports in setTimeout
 index.ts: 84.65% - acceptable exceptions: lines 122-123 (START tool exec definition), 387-406 (main catch block error handling)
 specs-tools.ts: 85.83% - acceptable exceptions: unreachable 'return;' statements after c.json() calls (lines 51-52,58-59,70-71,99-100,109-110,117-118,131-132,140-141,149-150,162-163,168-169,178-179,181-182,187-188)
 seed-specly.ts: 88.89% - acceptable exceptions: CLI execution catch block (lines 62-66) - hard to test without running script directly

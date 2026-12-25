@@ -1,6 +1,6 @@
 const fs = require('fs');
 const json = JSON.parse(fs.readFileSync('coverage/coverage-final.json', 'utf8'));
-const file = '/Volumes/Projects/business/AstronLab/omar391/mcp-servers/specly-mcp/apps/specly-server/src/services/spec-engine.ts';
+const file = '/Volumes/Projects/business/AstronLab/personal/devtools/specly-mcp/apps/specly-server/src/services/spec-engine.ts';
 const entry = json[file];
 if (!entry) { console.log('No entry for file'); process.exit(1); }
 const lines = entry.lines || {};
